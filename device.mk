@@ -15,11 +15,16 @@ PRODUCT_SHIPPING_API_LEVEL := 36
 TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
 
+# Dex-pre-opt exclusions
+$(call add-product-dex-preopt-module-config,MotoSignatureApp,disable)
+
 # Display
 TARGET_SCREEN_DENSITY := 390
 
 # GameBar Performance Overlay
-$(call inherit-product, packages/apps/GameBar/gamebar.mk)
+PRODUCT_PACKAGES += \
+    GameBar \
+    init.gamebar.rc
 
 # FM
 TARGET_HAS_FM := true
@@ -31,6 +36,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc \
     init.vendor.st21nfc.rc \
+    init.mumba.parts.rc \
     init.oem.fingerprint2.sh
 
 # Keylayout
@@ -40,6 +46,14 @@ PRODUCT_COPY_FILES += \
 # Parts
 PRODUCT_PACKAGES += \
     MumbaParts
+
+# Game mode
+PRODUCT_PACKAGES += \
+    MumbaGameMode
+
+# Display features
+PRODUCT_PACKAGES += \
+    DisplayFeatures
 
 # Camera
 $(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_extension.mumba)
@@ -90,17 +104,15 @@ $(call inherit-product, device/motorola/sm6450-common/common.mk)
 # Vendor
 $(call inherit-product, vendor/motorola/mumba/mumba-vendor.mk)
 
+# Dolby
+$(call inherit-product, hardware/dolby/dolby.mk)
+
 # Wi-Fi
 TARGET_WIFI_VARIANTS := adrastea
 
-# Parts
-PRODUCT_PACKAGES += \
-    MotoParts
+# SurfaceFlinger
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
-# DisplayFeatures
-PRODUCT_PACKAGES += \
-    DisplayFeatures
-
-# GameMode
-PRODUCT_PACKAGES += \
-    GameMode
+# MotCamera
+$(call inherit-product-if-exists, vendor/motorola/mumba-motcamera/mumba-motcamera-vendor.mk)
