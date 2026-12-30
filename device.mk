@@ -97,3 +97,7 @@ PRODUCT_PACKAGES += \
 # DisplayFeatures
 PRODUCT_PACKAGES += \
     DisplayFeatures
+
+# GameMode
+PRODUCT_PACKAGES += \
+    GameMode
