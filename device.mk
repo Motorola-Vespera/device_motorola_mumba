@@ -93,3 +93,7 @@ TARGET_WIFI_VARIANTS := adrastea
 # Parts
 PRODUCT_PACKAGES += \
     MotoParts
+
+# DisplayFeatures
+PRODUCT_PACKAGES += \
+    DisplayFeatures

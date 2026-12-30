@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2015 The CyanogenMod Project
+                   2018-2019 The LineageOS Project
+                   2020 YAAP
+                   2023-2025 cyberknight777
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/display_features_title">
+
+    <com.android.settingslib.widget.TopIntroPreference
+        android:key="display_features_intro"
+        android:title="@string/display_features_summary" />
+
+    <PreferenceCategory
+        android:key="category_backlight"
+        android:title="@string/display_features_section_backlight">
+
+        <com.android.settingslib.widget.SegmentedButtonPreference
+            android:key="cabc_segmented"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="dc_dimming"
+            android:icon="@drawable/ic_dc_dimming_on"
+            android:defaultValue="false"
+            android:title="@string/dc_dimming_title"
+            android:summary="@string/dc_dimming_summary" />
+
+        <SwitchPreferenceCompat
+            android:key="hbm"
+            android:icon="@drawable/ic_hbm"
+            android:defaultValue="false"
+            android:title="@string/hbm_title"
+            android:summary="@string/hbm_summary" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_overlay"
+        android:title="@string/display_features_section_overlay">
+
+        <SwitchPreferenceCompat
+            android:key="fps"
+            android:icon="@drawable/ic_fps"
+            android:title="@string/fps_title"
+            android:summary="@string/fps_summary"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SegmentedButtonPreference
+            android:key="fps_periodicity_segmented"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="fps_position"
+            android:icon="@drawable/ic_fps"
+            android:title="@string/fps_position_title"
+            android:dialogTitle="@string/fps_position_title"
+            android:entries="@array/fps_position_entries"
+            android:entryValues="@array/fps_position_values"
+            android:defaultValue="top_right"
+            android:summary="%s" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_hardware"
+        android:title="@string/display_features_section_hardware">
+
+        <Preference
+            android:key="panel_info"
+            android:icon="@drawable/ic_cabc"
+            android:title="@string/panel_info_title"
+            android:selectable="false"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="display_features_footer"
+        android:title="@string/display_features_info"
+        android:selectable="false" />
+
+</PreferenceScreen>
