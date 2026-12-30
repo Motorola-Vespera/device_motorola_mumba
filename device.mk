@@ -89,3 +89,7 @@ $(call inherit-product, vendor/motorola/mumba/mumba-vendor.mk)
 
 # Wi-Fi
 TARGET_WIFI_VARIANTS := adrastea
+
+# Parts
+PRODUCT_PACKAGES += \
+    MotoParts
